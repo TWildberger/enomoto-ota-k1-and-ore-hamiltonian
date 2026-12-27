@@ -1,0 +1,95 @@
+version: v0.4
+project:
+  name: "Ore's Prescribed-Start Hamiltonian Path Theorem (Enomoto-Ota k = 1) and Hamiltonian Cycle Criterion"
+  description: >-
+    Stock-Mathlib Lean 4.36.0 formalization proving Ore's prescribed-start Hamiltonian path
+    theorem (the k = 1 case of the Enomoto-Ota conjecture) in
+    FormalConjectures/Paper/EnomotoOtaConjecture.lean alongside the companion Mathlib
+    SimpleGraph.IsHamiltonian Ore criterion with 0 sorrys (outside Challenge.lean stubs) and
+    0 native_decide ([propext, Classical.choice, Quot.sound] only).
+  authors:
+  - name: Tyler Wildberger
+    orcid: 0009-0004-8896-0539
+    github: TWildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - name: Tyler Wildberger
+    orcid: 0009-0004-8896-0539
+    github: TWildberger
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - '05C45'
+  - '05C38'
+  - '68V20'
+sources:
+- title: "Note on Hamilton circuits"
+  authors:
+  - Oystein Ore
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.2307/2308928
+  location: "The American Mathematical Monthly 67(1) (1960), 55"
+  note: >-
+    Establishes that every finite simple graph on n >= 3 vertices with deg(u) + deg(v) >= n
+    for all non-adjacent u != v is Hamiltonian (and hence admits a Hamiltonian path from any
+    prescribed vertex for all n >= 1).
+- title: "Partitions of a graph into paths with prescribed endvertices and lengths"
+  authors:
+  - Hikoe Enomoto
+  - Katsuhiro Ota
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.1002/1097-0118(200006)34:2<163::AID-JGT5>3.0.CO;2-K
+  location: "Journal of Graph Theory 34(2) (2000), 163-169"
+  note: >-
+    Introduces endvertex path partitions generalizing Ore's k = 1 Hamiltonian path theorem.
+- title: "Formal Conjectures: EnomotoOtaConjecture.lean"
+  authors:
+  - The Formal Conjectures Authors
+  type: repository
+  relationship: formalizes
+  id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/EnomotoOtaConjecture.lean
+  note: >-
+    Upstream Lean 4 theorem statement for EnomotoOtaConjecture.enomoto_ota_conjecture.variants.k_eq_one.
+status:
+  scope: >-
+    Complete stock-Mathlib Lean 4.36.0 proof of the theorem declared in comparator.json plus
+    the companion SimpleGraph.IsHamiltonian Ore theorem (0 sorrys outside Challenge.lean,
+    0 native_decide, standard axioms only).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Carbon
+    framework: Google Antigravity
+    tool_setup: >-
+      Under the direction of Tyler Wildberger, clean-room stock-Mathlib Lean 4.36.0 proofs were
+      developed and verified via Audit.lean collectAxioms, kernel Expr parity, and
+      leanchecker --fresh Solution.
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Reviewed by Tyler Wildberger against Ore (1960), Enomoto-Ota (2000), and
+    FormalConjectures/Paper/EnomotoOtaConjecture.lean.
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: EnomotoOtaConjecture
+  statements:
+  - source: "Ore (1960) / Enomoto & Ota (2000) k = 1 prescribed-start Hamiltonian path theorem"
+    lean: EnomotoOtaConjecture.enomoto_ota_conjecture.variants.k_eq_one
+    module: Solution
+    status: proved
+    note: "Proves existence of IsEndvertexPathPartition for k = 1 under OreDegreeCondition G (card V)."
+acknowledgements: >-
+  Lean 4, Mathlib, Comparator, Google DeepMind Formal Conjectures, Oystein Ore,
+  Hikoe Enomoto, and Katsuhiro Ota.
